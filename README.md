@@ -38,13 +38,21 @@ flowchart LR
 - 공통 요청 경로를 `/customercare`로 통일
 - FAQ 삭제 요청의 데이터 바인딩 문제 수정 (ModelAttribute → RequestBody)
 
-### Key Commits
+### 문의에 답변을 등록하는 조건
 
-| 변경 내용 | Commit |
+[답변 등록 메서드](https://github.com/hinoky4693/CustomerCare/blob/main/src/main/java/com/dowadream/customercare/serviceImpl/InquiryServiceImpl.java#L120-L180)에서 문의 ID로 원문을 조회하고, 기존 답변이 없는 경우에만 문의와 답변을 연결해 저장합니다.
+
+| 문의 상태 | 서비스 메서드 반환값 |
 | --- | --- |
-| HTTP Method 정리 | [a389609](https://github.com/hinoky4693/CustomerCare/commit/a3896095be63e67d755a0467196d4c6eb80be1a4) |
-| 공통 요청 경로 정리 | [935c6c0](https://github.com/hinoky4693/CustomerCare/commit/935c6c031b95c0cff56b74896a67b7796d96f882) |
-| FAQ 삭제 요청 바인딩 수정 | [05a401a](https://github.com/hinoky4693/CustomerCare/commit/05a401aa79748248194ba009a270d2cc3127d5c7) |
+| 문의 없음 | `notFoundError` |
+| 기존 답변 있음 | `alreadyExistError` |
+| 새 답변 저장 | `created` |
+
+### API 변경 기록
+
+- [HTTP Method 정리](https://github.com/hinoky4693/CustomerCare/commit/a3896095be63e67d755a0467196d4c6eb80be1a4)
+- [공통 요청 경로 정리](https://github.com/hinoky4693/CustomerCare/commit/935c6c031b95c0cff56b74896a67b7796d96f882)
+- [FAQ 삭제 요청 바인딩 수정](https://github.com/hinoky4693/CustomerCare/commit/05a401aa79748248194ba009a270d2cc3127d5c7)
 
 ## DowaDream Repository Guide
 
